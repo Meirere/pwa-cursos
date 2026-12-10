@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Área do Aluno | CTP</title>
+
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #f0f3f7; color: #182638; font: 1rem/1.55 system-ui, sans-serif; }
@@ -69,6 +70,94 @@ li { margin-bottom: .75rem; }
   .ementa { columns: 2; column-gap: 8mm; }
   .ementa h3 { column-span: all; }
 }
+
+/* Aparência do certificado */
+#certificado {
+  border: 1px solid #315d7d;
+  border-top: 5px solid #102940;
+  background: #fff;
+  color: #102940;
+}
+
+.cabecalho-certificado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+}
+
+.logo-certificado {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+#certificado h2 {
+  margin: .55rem 0 .7rem;
+  font-family: Georgia, serif;
+}
+
+#nome-certificado {
+  color: #174970;
+}
+
+#certificado .curso {
+  max-width: 48rem;
+  margin: .35rem auto .85rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+#certificado .ementa {
+  background: #f4f7fa;
+  border: 1px solid #d2dae2;
+  border-left: 3px solid #315d7d;
+  padding: .65rem 1rem;
+}
+
+#link-verificacao {
+  color: #174970;
+  text-decoration: underline;
+}
+
+@media print {
+  #certificado { padding: 7mm 11mm; }
+  .logo-certificado { width: 11mm; height: 11mm; }
+  #certificado .ementa { font-size: 10pt; line-height: 1.35; }
+  #certificado .rodape-certificado { font-size: 9pt; }
+}
+
+.assinatura-professor {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem auto .65rem;
+  color: #102940;
+  text-align: center;
+}
+
+.assinatura-professor img {
+  display: block;
+  width: 210px;
+  max-width: 100%;
+  height: 64px;
+  object-fit: contain;
+  margin: 0 auto -12px;
+  
+}
+
+.assinatura-professor strong {
+  display: block;
+  border-top: 1px solid #315d7d;
+  padding: .3rem .75rem 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.assinatura-professor span {
+  display: block;
+  margin-top: .25rem;
+  font-size: .85rem;
+}
 </style>
 <header><strong>CTP · Área do Aluno</strong></header>
 <main>
@@ -117,7 +206,11 @@ li { margin-bottom: .75rem; }
   <section id="emissao" class="panel" hidden>
     <h2 id="titulo-emissao" tabindex="-1">Certificado disponível</h2>
     <div id="certificado">
-      <p class="marca">CTP · Curso Técnico Pericial</p>
+      <div class="cabecalho-certificado">
+        <img class="logo-certificado" src="./icon.png" alt="">
+        <p class="marca">Curso Técnico Pericial · CTP</p>
+      </div>
+      
       <h2>Certificado</h2>
       <p>O Curso Técnico Pericial certifica que</p>
       <strong id="nome-certificado"></strong>
@@ -137,8 +230,15 @@ li { margin-bottom: .75rem; }
           <li>Exame dos indicadores de pressão do sistema de freio</li>
         </ul>
       </section>
-      <p><small>Amostra sem validade</small></p>
-            <div class="rodape-certificado">
+      
+          <div class="assinatura-professor">
+            <img id="imagem-assinatura" src="./assinatura-meirere.png"
+            alt="Assinatura manuscrita de Meirere Lucio Pereira">
+            <strong>Meirere Lucio Pereira</strong>
+            <span>Professor</span>
+          </div>    
+
+          <div class="rodape-certificado">
         <p>Emissão <time id="data-certificado"></time></p>
         <p>Código <span id="codigo-certificado"></span></p>
         <p style="flex-basis: 100%; overflow-wrap: anywhere;">
@@ -146,10 +246,12 @@ li { margin-bottom: .75rem; }
         </p>
       </div>
     </div>
-    <button type="button" id="pdf">Imprimir ou salvar em PDF</button>
+    <button type="button" id="pdf">Baixar certificado em PDF</button>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./jspdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
 "use strict";
 const banco = [
@@ -367,7 +469,72 @@ avaliacao.addEventListener("submit", evento => {
     exibirCertificado(certificado, manterResultado);
   });
 });
-el("pdf").addEventListener("click", () => window.print());
+el("pdf").addEventListener("click", evento => {
+  executar(evento.currentTarget, async () => {
+    if (!window.html2canvas || !window.jspdf?.jsPDF) {
+      avisar("Não foi possível carregar o gerador de PDF. Recarregue a página e tente novamente.");
+      return;
+    }
+
+    await el("imagem-assinatura").decode();
+    let areaLink;
+    const imagem = await window.html2canvas(el("certificado"), {
+      backgroundColor: "#ffffff",
+      scale: 2,
+      windowWidth: 1180,
+      logging: false,
+      onclone(documento) {
+        const certificado = documento.getElementById("certificado");
+        certificado.style.width = "1020px";
+        certificado.style.maxWidth = "none";
+
+        const link = documento.getElementById("link-verificacao");
+        const quadro = certificado.getBoundingClientRect();
+        const posicao = link.getBoundingClientRect();
+
+        areaLink = {
+          x: (posicao.left - quadro.left) / quadro.width,
+          y: (posicao.top - quadro.top) / quadro.height,
+          largura: posicao.width / quadro.width,
+          altura: posicao.height / quadro.height,
+          url: link.href
+        };
+      }
+    });
+
+    const pdf = new window.jspdf.jsPDF({
+      orientation: "landscape",
+      unit: "mm",
+      format: "a4"
+    });
+
+    const pagina = pdf.internal.pageSize;
+    const margem = 10;
+    const escala = Math.min(
+      (pagina.getWidth() - 2 * margem) / imagem.width,
+      (pagina.getHeight() - 2 * margem) / imagem.height
+    );
+
+    const largura = imagem.width * escala;
+    const altura = imagem.height * escala;
+    const x = (pagina.getWidth() - largura) / 2;
+    const y = (pagina.getHeight() - altura) / 2;
+
+    pdf.addImage(imagem, "PNG", x, y, largura, altura);
+
+    if (areaLink?.url) {
+      pdf.link(
+        x + areaLink.x * largura,
+        y + areaLink.y * altura,
+        areaLink.largura * largura,
+        areaLink.altura * altura,
+        { url: areaLink.url }
+      );
+    }
+
+    pdf.save("certificado-ctp-freios.pdf");
+  });
+});
 
 async function iniciar() {
   if (!cliente) {
