@@ -113,14 +113,15 @@ li { margin-bottom: .75rem; }
 
 .cabecalho-certificado {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: .65rem;
+  gap: .25rem;
+  text-align: center;
 }
 
 .logo-certificado {
-  width: 44px;
-  height: 44px;
+  width: 108px;
+  height: 108px;
   object-fit: contain;
 }
 
@@ -190,6 +191,27 @@ li { margin-bottom: .75rem; }
   margin-top: .25rem;
   font-size: .85rem;
 }
+
+#certificado.certificado-pdf {
+  border-color: transparent;
+}
+
+#certificado.certificado-pdf::after {
+  display: none;
+}
+
+#certificado.certificado-pdf::before {
+  display: none;
+}
+
+#certificado.certificado-pdf .marca-dagua-pdf {
+  position: absolute;
+  display: block;
+  opacity: .10;
+  pointer-events: none;
+  z-index: 0;
+}
+
 </style>
 <header><strong>CTP · Área do Aluno</strong></header>
 <main>
@@ -509,7 +531,10 @@ el("pdf").addEventListener("click", evento => {
     }
 
     await el("imagem-assinatura").decode();
+    const logo = el("certificado").querySelector(".logo-certificado");
+    await logo.decode();
     let areaLink;
+    const margem = 4;
     const imagem = await window.html2canvas(el("certificado"), {
       backgroundColor: "#ffffff",
       scale: 2,
@@ -517,11 +542,36 @@ el("pdf").addEventListener("click", evento => {
       logging: false,
       onclone(documento) {
         const certificado = documento.getElementById("certificado");
-        certificado.style.width = "1020px";
+        certificado.classList.add("certificado-pdf");
+        const larguraCaptura = 1020;
+        const larguraUtil = 297 - 2 * margem;
+        const alturaUtil = 210 - 2 * margem;
+
+        certificado.style.width = larguraCaptura + "px";
         certificado.style.maxWidth = "none";
+        certificado.style.minHeight =
+          Math.round(larguraCaptura * alturaUtil / larguraUtil) + "px";
 
         const link = documento.getElementById("link-verificacao");
         const quadro = certificado.getBoundingClientRect();
+        const marcaDagua = documento.createElement("img");
+const escalaLogo = Math.min(
+  (quadro.width * .90) / logo.naturalWidth,
+  (quadro.height * .90) / logo.naturalHeight
+);
+
+const larguraLogo = logo.naturalWidth * escalaLogo;
+const alturaLogo = logo.naturalHeight * escalaLogo;
+
+marcaDagua.className = "marca-dagua-pdf";
+marcaDagua.src = logo.currentSrc || logo.src;
+marcaDagua.alt = "";
+marcaDagua.style.width = larguraLogo + "px";
+marcaDagua.style.height = alturaLogo + "px";
+marcaDagua.style.left = (quadro.width - larguraLogo) / 2 + "px";
+marcaDagua.style.top = (quadro.height - alturaLogo) / 2 + "px";
+
+certificado.prepend(marcaDagua);
         const posicao = link.getBoundingClientRect();
 
         areaLink = {
@@ -541,7 +591,7 @@ el("pdf").addEventListener("click", evento => {
     });
 
     const pagina = pdf.internal.pageSize;
-    const margem = 4;
+    
     const escala = Math.min(
       (pagina.getWidth() - 2 * margem) / imagem.width,
       (pagina.getHeight() - 2 * margem) / imagem.height
@@ -553,6 +603,27 @@ el("pdf").addEventListener("click", evento => {
     const y = (pagina.getHeight() - altura) / 2;
 
     pdf.addImage(imagem, "PNG", x, y, largura, altura);
+
+    const larguraMoldura = pagina.getWidth() - 2 * margem;
+const alturaMoldura = pagina.getHeight() - 2 * margem;
+const recuoInterno = 2;
+
+pdf.setDrawColor(16, 41, 64);
+pdf.setLineWidth(0.6);
+pdf.roundedRect(
+  margem, margem,
+  larguraMoldura, alturaMoldura,
+  6, 6, "S"
+);
+
+pdf.setDrawColor(49, 93, 125);
+pdf.setLineWidth(0.25);
+pdf.roundedRect(
+  margem + recuoInterno, margem + recuoInterno,
+  larguraMoldura - 2 * recuoInterno,
+  alturaMoldura - 2 * recuoInterno,
+  4.5, 4.5, "S"
+);
 
     if (areaLink?.url) {
       pdf.link(
