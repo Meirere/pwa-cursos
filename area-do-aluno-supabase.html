@@ -5,6 +5,21 @@
 <title>Área do Aluno | CTP</title>
 
 <style>
+  /* Moldura do certificado */
+#certificado {
+  border: 2px solid #102940;
+  border-radius: 36px / 24px;
+}
+
+#certificado::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #315d7d;
+  border-radius: 29px / 18px;
+  pointer-events: none;
+  z-index: 2;
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: #f0f3f7; color: #182638; font: 1rem/1.55 system-ui, sans-serif; }
 header { background: #102940; color: white; padding: 1rem max(1rem, calc((100% - 760px) / 2)); }
@@ -77,6 +92,23 @@ li { margin-bottom: .75rem; }
   border-top: 5px solid #102940;
   background: #fff;
   color: #102940;
+  position: relative;
+  isolation: isolate;
+}
+
+#certificado::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./icon.png") center / contain no-repeat;
+  opacity: .10;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#certificado > * {
+  position: relative;
+  z-index: 1;
 }
 
 .cabecalho-certificado {
@@ -109,7 +141,7 @@ li { margin-bottom: .75rem; }
 }
 
 #certificado .ementa {
-  background: #f4f7fa;
+  background: rgba(244, 247, 250, .70);
   border: 1px solid #d2dae2;
   border-left: 3px solid #315d7d;
   padding: .65rem 1rem;
@@ -141,7 +173,7 @@ li { margin-bottom: .75rem; }
   max-width: 100%;
   height: 64px;
   object-fit: contain;
-  margin: 0 auto -12px;
+  margin: 0 auto -18px;
   
 }
 
@@ -509,7 +541,7 @@ el("pdf").addEventListener("click", evento => {
     });
 
     const pagina = pdf.internal.pageSize;
-    const margem = 10;
+    const margem = 4;
     const escala = Math.min(
       (pagina.getWidth() - 2 * margem) / imagem.width,
       (pagina.getHeight() - 2 * margem) / imagem.height
