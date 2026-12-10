@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do Aluno | CTP</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f0f3f7; color: #182638; font: 1rem/1.55 system-ui, sans-serif; }
+header { background: #102940; color: white; padding: 1rem max(1rem, calc((100% - 760px) / 2)); }
+main { max-width: 792px; margin: auto; padding: 1rem; }
+h1, h2 { line-height: 1.2; }
+.notice, fieldset, .panel { background: white; border: 1px solid #cad4df; border-radius: 10px; padding: 1rem; margin: 0 0 1rem; }
+.notice { border-left: 4px solid #305f89; }
+fieldset legend { font-weight: 650; padding: 0 .3rem; }
+label { display: block; padding: .25rem 0; }
+.choice { display: flex; gap: .6rem; align-items: baseline; }
+input, textarea, button { font: inherit; }
+textarea, input[type=email], input[type=password] { width: 100%; border: 1px solid #8192a4; border-radius: 6px; padding: .55rem; }
+button { background: #174970; color: white; border: 0; border-radius: 7px; padding: .7rem 1rem; cursor: pointer; }
+:focus-visible { outline: 3px solid #3176ad; outline-offset: 3px; }
+li { margin-bottom: .75rem; }
+#certificado {
+  background: #fff;
+  color: #0c1a28;
+  text-align: center;
+  border: 1px solid #315d7d;
+  border-top: .35rem solid #0c1a28;
+  margin: 1rem 0;
+  padding: clamp(1rem, 5vw, 2.5rem);
+}
+#certificado p { margin: .35rem 0; }
+#certificado .marca { color: #315d7d; font-size: .85rem; font-weight: 700; }
+#certificado h2 { font-size: clamp(1.5rem, 5vw, 2.6rem); margin: .45rem 0 .75rem; }
+#nome-certificado {
+  display: block;
+  font: bold clamp(1.45rem, 4vw, 2.2rem)/1.2 Georgia, serif;
+  overflow-wrap: anywhere;
+  margin: .45rem 0;
+}
+#certificado .curso { font-weight: 700; }
+.ementa {
+  max-width: 54rem;
+  margin: 1.25rem auto;
+  padding: .65rem 1rem;
+  border-left: 2px solid #3c7096;
+  text-align: left;
+}
+.ementa h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.ementa ul { margin: 0; padding-left: 1.25rem; }
+.ementa li { margin-bottom: .15rem; break-inside: avoid; }
+.rodape-certificado {
+  border-top: 1px solid #8798a8;
+  display: flex;
+  gap: .25rem 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: .5rem;
+  font-size: .8rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@page { size: A4 landscape; margin: 10mm; }
+@media print {
+  header, main > :not(#emissao), #emissao > :not(#certificado) { display: none !important; }
+  body { background: white; }
+  main, #emissao { max-width: none; margin: 0; padding: 0; border: 0; }
+  #certificado { margin: 0; padding: 8mm 12mm; break-inside: avoid; }
+  .ementa { columns: 2; column-gap: 8mm; }
+  .ementa h3 { column-span: all; }
+}
+</style>
+<header><strong>CTP · Área do Aluno</strong></header>
+<main>
+  <h1>Perícia em Sistema de Freio de Ônibus, Caminhões e Carretas</h1>
+  <form id="acesso" class="panel" hidden>
+    <h2>Acesso do aluno</h2>
+    <label for="email">E-mail da inscrição</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <p id="status" class="notice" role="status">Carregando a Área do Aluno…</p>
+  <div id="conta" hidden>
+    <p><button id="sair" type="button">Sair</button></p>
+    <details id="opcoes-conta" class="panel">
+      <summary>Alterar senha</summary>
+      <form id="alterar-senha">
+        <label for="nova-senha">Nova senha (mínimo de 8 caracteres)</label>
+        <input id="nova-senha" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="repetir-senha">Confirme a nova senha</label>
+        <input id="repetir-senha" type="password" autocomplete="new-password" minlength="8" required>
+        <button type="submit">Salvar nova senha</button>
+      </form>
+      <p id="status-senha" role="status" hidden></p>
+    </details>
+  </div>
+  <form id="prova" hidden>
+    <h2 id="titulo-prova" tabindex="-1">Prova do curso</h2>
+    <p>Responda às 20 questões. Você precisa acertar pelo menos 14 para passar.</p>
+    <div id="questoes"></div>
+    <button type="submit">Enviar prova</button>
+  </form>
+  <section id="resultado" class="panel" hidden>
+    <h2 id="titulo-resultado" tabindex="-1"></h2>
+    <p id="orientacao"></p>
+    <details open><summary>Gabarito da tentativa</summary><ol id="gabarito"></ol></details>
+    <button type="button" id="refazer">Refazer prova</button>
+  </section>
+  <form id="avaliacao" class="panel" hidden>
+    <h2>Avalie o curso</h2>
+    <label for="comentario">Avaliação do curso</label>
+    <textarea id="comentario" name="comentario" rows="3" maxlength="1000" required></textarea>
+    <button type="submit">Enviar avaliação</button>
+  </form>
+  <section id="emissao" class="panel" hidden>
+    <h2 id="titulo-emissao" tabindex="-1">Certificado disponível</h2>
+    <div id="certificado">
+      <p class="marca">CTP · Curso Técnico Pericial</p>
+      <h2>Certificado</h2>
+      <p>O Curso Técnico Pericial certifica que</p>
+      <strong id="nome-certificado"></strong>
+      <p>foi aprovado e concluiu o curso</p>
+      <p class="curso">Perícia em Sistema de Freio de Ônibus, Caminhões e Carretas</p>
+      <section class="ementa" aria-labelledby="titulo-ementa">
+        <h3 id="titulo-ementa">Ementa</h3>
+        <ul>
+          <li>Sistema pneumático</li>
+          <li>Sistema mecânico</li>
+          <li>Falhas mais comuns</li>
+          <li>Verificação de falha na câmara de freio (cuíca de freio)</li>
+          <li>Exame de lonas, sapatas e tambor</li>
+          <li>Verificação do came em S</li>
+          <li>Verificação de câmara de freio isolada</li>
+          <li>Exame dos reservatórios de ar (balões)</li>
+          <li>Exame dos indicadores de pressão do sistema de freio</li>
+        </ul>
+      </section>
+      <p><small>Amostra sem validade</small></p>
+            <div class="rodape-certificado">
+        <p>Emissão <time id="data-certificado"></time></p>
+        <p>Código <span id="codigo-certificado"></span></p>
+        <p style="flex-basis: 100%; overflow-wrap: anywhere;">
+          Verificação: <a id="link-verificacao"></a>
+        </p>
+      </div>
+    </div>
+    <button type="button" id="pdf">Imprimir ou salvar em PDF</button>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+const banco = [
+  ["Durante a inspeção, constatou-se arraste excessivo de óleo do compressor para a linha pneumática. Qual consequência é compatível com esse achado?",["Comprometimento do elemento dessecante e contaminação de componentes a jusante.","Aumento da capacidade de remoção de umidade pela unidade de processamento do ar.","Alteração restrita ao compressor, pois o óleo não acompanha o ar comprimido."]],
+  ["Em um veículo equipado com APU, ouve-se uma descarga breve de ar ao fim de um ciclo de carregamento. Qual explicação é compatível com o funcionamento da unidade?",["A válvula do pedal está descarregando as câmaras de serviço após uma frenagem.","A válvula de proteção está transferindo ar de um reservatório para outro.","A APU está realizando uma purga, com descarga de ar e expulsão de condensados e contaminantes."]],
+  ["Qual é a função da válvula de proteção de quatro circuitos diante de um vazamento significativo em um dos circuitos?",["Equalizar a pressão entre todos os circuitos.","Preservar, dentro das condições previstas no projeto, a pressão dos demais circuitos.","Descarregar os demais circuitos para evitar diferenças de pressão."]],
+  ["Por que os reservatórios de ar comprimido são considerados uma reserva de energia do sistema pneumático?",["Porque armazenam o ar comprimido que alimenta a frenagem e outras funções pneumáticas.","Porque transformam a pressão do ar em movimento da haste de acionamento.","Porque convertem a ação do condutor sobre o pedal em pressão de comando."]],
+  ["Em condições normais, o que acontece com a pressão de comando quando o condutor aumenta o acionamento do pedal de freio?",["Permanece constante após o início do acionamento.","Diminui à medida que aumenta a frenagem solicitada.","Aumenta dentro dos limites de funcionamento do sistema."]],
+  ["Por que a válvula relé pode reduzir o tempo de resposta dos freios?",["Porque envia inicialmente todo o ar das câmaras até a válvula do pedal.","Porque recebe um sinal de comando e utiliza o ar de um reservatório do circuito para alimentar rapidamente as câmaras.","Porque mantém as câmaras de serviço pressurizadas mesmo com o pedal liberado."]],
+  ["Como a câmara de serviço transforma a pressão pneumática em movimento da haste?",["O ar comprimido desloca o diafragma, e o movimento é transmitido à haste pelo prato do diafragma.","O ar comprimido expande a mola de retorno, que produz o movimento de aplicação do freio.","A descarga do ar desloca o diafragma no sentido de aplicação do freio."]],
+  ["Em uma câmara combinada, o que pode acontecer se a pressão na seção de estacionamento cair abaixo da necessária para manter a mola de potência comprimida?",["A mola se comprime ainda mais e a roda permanece liberada.","A queda de pressão impede qualquer atuação do freio naquela roda.","A mola se expande e pode aplicar mecanicamente o freio."]],
+  ["Ao colocar o maneco na posição de estacionamento, o que ocorre no circuito das câmaras de mola?",["A pressão aumenta nas câmaras de mola, aplicando o freio.","A pressão é descarregada, permitindo que as molas apliquem o freio.","O maneco envia pressão às câmaras de serviço para manter o pedal acionado."]],
+  ["Em um freio pneumático a tambor com came em “S”, qual é a sequência de transmissão do movimento a partir da haste da cuíca?",["A haste gira diretamente o tambor, e o tambor desloca as sapatas.","A haste afasta primeiro as sapatas, que então giram o eixo do came.","A haste movimenta o ajustador de folga, o eixo do came gira e o came afasta as sapatas, pressionando as lonas contra o tambor."]],
+  ["Com o freio liberado, qual condição é compatível com o funcionamento regular do conjunto lona–tambor?",["Desgaste relativamente uniforme das lonas e folga adequada e aproximadamente uniforme em relação ao tambor.","Contato contínuo das lonas com o tambor e desgaste concentrado em uma extremidade.","Ausência de folga em um trecho da lona e aumento progressivo da folga até a outra extremidade."]],
+  ["Quando uma roda permanece travada e há atrito contínuo entre as lonas e o tambor, o que pode ocorrer com as lonas?",["O atrito diminui a temperatura das lonas e aumenta a folga em relação ao tambor.","O atrito pode elevar excessivamente a temperatura e provocar o derretimento das lonas.","O aquecimento fica restrito à superfície do tambor e preserva as lonas."]],
+  ["Qual alternativa diferencia corretamente os possíveis efeitos de vazamentos nas duas seções de uma câmara combinada?",["Em ambas as seções, a perda de pressão tende a liberar o freio.","Na seção de serviço, o vazamento tende a aplicar o freio. Na seção de estacionamento, tende a liberá-lo.","Na seção de serviço, o vazamento pode reduzir a força de frenagem. Na seção de estacionamento, pode permitir a aplicação parcial ou total do freio pela mola."]],
+  ["Durante uma verificação funcional junto à cuíca, qual condição deve ser mantida enquanto o condutor aciona ou libera os freios sob orientação do examinador?",["O veículo deve permanecer devidamente calçado, e o examinador deve manter o corpo afastado da haste, do ajustador e dos demais componentes móveis.","A transmissão em neutro permite retirar os calços durante a liberação do freio de estacionamento.","O examinador deve apoiar a mão na haste para distinguir o deslocamento do escape de ar."]],
+  ["O que marcas pneumáticas extensas na via podem indicar em um local de sinistro de trânsito?",["Que o condutor necessariamente acionou o pedal para tentar evitar o sinistro.","Qual câmara de freio apresentou vazamento.","Um possível travamento das rodas, que pode ter contribuído para o sinistro."]],
+  ["Como o desgaste excessivo das lonas ou do tambor pode contribuir para a condição conhecida como “virar o S”?",["O desgaste reduz o deslocamento necessário da haste e impede o giro do eixo do came.","O desgaste exige maior curso da haste e maior rotação do came para que as lonas alcancem o tambor. Em situação extrema, o came pode ultrapassar sua faixa normal de atuação.","O desgaste aumenta a pressão nos reservatórios e faz a mola de potência girar diretamente o came."]],
+  ["Após a liberação do freio de estacionamento, a haste de uma cuíca retornou apenas parcialmente. Qual conclusão é sustentada por esse achado?",["Há indício de possível travamento do mecanismo. O giro excessivo do came é uma das hipóteses a verificar com os demais achados.","Está confirmado que o came em “S” virou, independentemente do estado dos outros componentes.","O retorno parcial comprova que as sapatas se afastaram completamente do tambor."]],
+  ["Durante o exame de uma cuíca combinada, o perito constatou que o parafuso de destravamento da mola estava acionado e que a mangueira de alimentação de ar da cuíca havia sido obstruída de propósito. O que esses dois achados, em conjunto, indicam?",["Que a cuíca estava em funcionamento normal, pois o parafuso faz parte do conjunto.","Que há forte indício de que a cuíca foi isolada, com a ação da mola de estacionamento neutralizada e a alimentação de ar interrompida.","Que o acionamento do parafuso reparou o vazamento de ar na cuíca."]],
+  ["Na drenagem controlada de um reservatório, saiu uma quantidade expressiva de mistura aquosa e oleosa antes de predominar a saída de ar. Como registrar e interpretar o achado?",["Registrar apenas que havia pressão no reservatório, pois a saída de líquido tem o mesmo significado que a de poucas gotículas.","Atribuir o achado exclusivamente ao desgaste do compressor.","Descrever o material expelido, quantificar o volume quando pertinente e investigar as condições de tratamento do ar e de manutenção."]],
+  ["Com o veículo parado e o motor em funcionamento, o manômetro indica dificuldade para atingir a faixa usual de 8 a 12 bar, seguida de queda espontânea de pressão. Qual interpretação é adequada?",["O comportamento justifica investigar vazamentos, deficiência no compressor ou falha em outros componentes do circuito.","Se a pressão ultrapassou 6,5 bar em algum momento, pode-se considerar normal a queda posterior.","A leitura permite atribuir a queda exclusivamente à válvula de proteção de quatro circuitos."]]
+];
+const el = id => document.getElementById(id);
+const prova = el("prova");
+const resultado = el("resultado");
+const avaliacao = el("avaliacao");
+
+function adicionarOpcao(grupo, nome, valor, texto) {
+  const rotulo = document.createElement("label");
+  rotulo.className = "choice";
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = nome;
+  input.value = valor;
+  input.required = true;
+  rotulo.append(input, document.createTextNode(texto));
+  grupo.append(rotulo);
+}
+banco.forEach(([enunciado, opcoes], indice) => {
+  const grupo = document.createElement("fieldset");
+  const legenda = document.createElement("legend");
+  legenda.textContent = `${indice + 1}. ${enunciado}`;
+  grupo.append(legenda);
+  opcoes.forEach((opcao, valor) => adicionarOpcao(grupo, `q${indice}`, valor, opcao));
+  el("questoes").append(grupo);
+});
+
+
+const acesso = el("acesso");
+const alterarSenha = el("alterar-senha");
+const status = el("status");
+const paineis = [acesso, prova, resultado, avaliacao, el("emissao")];
+const cliente = window.supabase?.createClient("https://zkbgjschdjnmbczlxqcw.supabase.co", "sb_publishable_V3FoZmY217uhwXXEuMQ0-g_ghTi8Kh2", {
+  auth: { storageKey: "ctp-freios-auth", detectSessionInUrl: false }
+});
+
+function mostrar(...visiveis) {
+  paineis.forEach(painel => painel.hidden = !visiveis.includes(painel));
+  status.textContent = "";
+  status.hidden = true;
+}
+
+function avisar(mensagem) {
+  status.hidden = false;
+  status.textContent = mensagem;
+}
+
+async function executar(botao, tarefa) {
+  if (botao.disabled) return;
+  botao.disabled = true;
+  try {
+    await tarefa();
+  } catch (erro) {
+    avisar(erro.code === "42501"
+      ? "Acesso indisponível. Confira a inscrição e entre em contato com o CTP."
+      : "Não foi possível concluir. Confira os dados e tente novamente.");
+  } finally {
+    botao.disabled = false;
+  }
+}
+
+async function rpc(nome, parametros) {
+  const { data, error } = await cliente.rpc(nome, parametros);
+  if (error) throw error;
+  return data;
+}
+
+function exibirCertificado(certificado, manterResultado = false) {
+  if (manterResultado) mostrar(resultado, el("emissao"));
+  else mostrar(el("emissao"));
+  el("nome-certificado").textContent = certificado.nome;
+  el("codigo-certificado").textContent = certificado.codigo;
+  const urlVerificacao = new URL(
+  "https://cursotecnicopericial.com.br/verificar-certificado.html"
+);
+  el("link-verificacao").href = urlVerificacao.href;
+  el("link-verificacao").textContent = urlVerificacao.href;
+  el("data-certificado").textContent = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Recife"
+  }).format(new Date(certificado.emitido_em));
+  el("titulo-emissao").focus();
+}
+
+async function abrirCurso() {
+  mostrar();
+  el("conta").hidden = false;
+  avisar("Verificando sua inscrição…");
+  const estado = await rpc("ctp_freios_estado");
+  if (estado.certificado) exibirCertificado(estado.certificado);
+  else mostrar(estado.aprovado ? avaliacao : prova);
+}
+
+acesso.addEventListener("submit", evento => {
+  evento.preventDefault();
+  executar(evento.submitter, async () => {
+    const { error } = await cliente.auth.signInWithPassword({
+      email: el("email").value.trim(),
+      password: el("senha").value
+    });
+    if (error) {
+      avisar(error.code === "email_not_confirmed"
+        ? "A conta precisa ser confirmada pelo CTP. Entre em contato pelo WhatsApp."
+        : "Não foi possível entrar. Confira o e-mail e a senha ou entre em contato com o CTP.");
+      return;
+    }
+    acesso.reset();
+    await abrirCurso();
+  });
+});
+
+alterarSenha.addEventListener("submit", evento => {
+  evento.preventDefault();
+  const mensagem = el("status-senha");
+  const senha = el("nova-senha").value;
+  mensagem.hidden = false;
+  if (senha !== el("repetir-senha").value) {
+    mensagem.textContent = "As senhas digitadas são diferentes.";
+    return;
+  }
+  executar(evento.submitter, async () => {
+    mensagem.textContent = "Salvando a nova senha…";
+    try {
+      const { error } = await cliente.auth.updateUser({ password: senha });
+      if (error) {
+        mensagem.textContent = error.code === "reauthentication_needed"
+          ? "Entre novamente na sua conta e tente alterar a senha."
+          : "Não foi possível alterar a senha. Escolha outra senha ou entre em contato com o CTP.";
+        return;
+      }
+      alterarSenha.reset();
+      mensagem.textContent = "Senha alterada. Use a nova senha no próximo acesso.";
+    } catch {
+      mensagem.textContent = "Não foi possível alterar a senha agora. Tente novamente.";
+    }
+  });
+});
+
+el("sair").addEventListener("click", evento => executar(evento.currentTarget, async () => {
+  const { error } = await cliente.auth.signOut({ scope: "local" });
+  if (error) throw error;
+  el("conta").hidden = true;
+  el("opcoes-conta").open = false;
+  el("status-senha").hidden = true;
+  [prova, avaliacao, acesso, alterarSenha].forEach(formulario => formulario.reset());
+  el("gabarito").replaceChildren();
+  mostrar(acesso);
+}));
+
+prova.addEventListener("submit", evento => {
+  evento.preventDefault();
+  executar(evento.submitter, async () => {
+    const dados = new FormData(prova);
+    const respostas = banco.map((_, indice) => Number(dados.get("q" + indice)));
+    const { acertos, aprovado, gabarito } = await rpc("ctp_freios_corrigir", { p_respostas: respostas });
+    el("titulo-resultado").textContent = acertos + " de 20 acertos · " + acertos * 5 + "%";
+    el("orientacao").textContent = aprovado
+      ? "Você passou. Envie a avaliação para liberar o certificado."
+      : "Você pode conferir o gabarito e refazer a prova agora.";
+    const itens = banco.map(([enunciado, opcoes], indice) => {
+      const item = document.createElement("li");
+      const titulo = document.createElement("strong");
+      titulo.textContent = enunciado;
+      const revisao = document.createElement("div");
+      revisao.textContent = "Você marcou " + opcoes[respostas[indice]] + " Resposta correta: " + opcoes[gabarito[indice]];
+      item.append(titulo, revisao);
+      return item;
+    });
+    el("gabarito").replaceChildren(...itens);
+    el("refazer").hidden = aprovado;
+    if (aprovado) mostrar(resultado, avaliacao);
+    else mostrar(resultado);
+    el("titulo-resultado").focus();
+  });
+});
+
+el("refazer").addEventListener("click", () => {
+  prova.reset();
+  mostrar(prova);
+  el("titulo-prova").focus();
+});
+
+avaliacao.addEventListener("submit", evento => {
+  evento.preventDefault();
+  executar(evento.submitter, async () => {
+    const texto = el("comentario").value.trim();
+    if (!texto) {
+      avisar("Escreva sua avaliação do curso.");
+      return;
+    }
+    const manterResultado = !resultado.hidden;
+    const certificado = await rpc("ctp_freios_avaliar", { p_avaliacao: texto });
+    avaliacao.reset();
+    exibirCertificado(certificado, manterResultado);
+  });
+});
+el("pdf").addEventListener("click", () => window.print());
+
+async function iniciar() {
+  if (!cliente) {
+    avisar("Não foi possível carregar a Área do Aluno. Verifique a conexão e recarregue.");
+    return;
+  }
+  await executar(acesso.querySelector("button"), async () => {
+    const { data, error } = await cliente.auth.getSession();
+    if (error) throw error;
+    if (data.session) await abrirCurso();
+    else mostrar(acesso);
+  });
+}
+iniciar();
+</script>
+</html>

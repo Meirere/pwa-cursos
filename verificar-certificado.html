@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificar certificado | CTP</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #07111d;
+      color: #f4f7fa;
+      font: 1rem/1.5 Arial, sans-serif;
+    }
+    main {
+      max-width: 620px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+    }
+    label { display: block; margin-bottom: .4rem; }
+    input, button { font: inherit; padding: .7rem; border-radius: 6px; }
+    input { width: 100%; border: 1px solid #8798a8; }
+    button {
+      margin-top: .75rem;
+      border: 0;
+      background: #315d7d;
+      color: white;
+      cursor: pointer;
+    }
+    #dados { padding: 1rem; background: #0c1a28; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Curso Técnico Pericial · CTP</p>
+    <h1>Verificar certificado</h1>
+
+    <form id="consulta">
+      <label for="codigo">Código impresso no certificado</label>
+      <input id="codigo" type="text" required maxlength="36"
+             autocomplete="off" spellcheck="false">
+      <button type="submit">Verificar</button>
+    </form>
+
+    <p id="mensagem" role="status" aria-live="polite"></p>
+    <section id="dados" aria-label="Dados do certificado" hidden>
+      <p><strong>Aluno:</strong> <span id="nome"></span></p>
+      <p><strong>Curso:</strong> <span id="curso"></span></p>
+      <p><strong>Emissão:</strong> <span id="emissao"></span></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+
+    const urlSupabase = "https://zkbgjschdjnmbczlxqcw.supabase.co";
+    const chavePublica = "sb_publishable_V3FoZmY217uhwXXEuMQ0-g_ghTi8Kh2";
+
+    const formulario = document.getElementById("consulta");
+    const codigo = document.getElementById("codigo");
+    const mensagem = document.getElementById("mensagem");
+    const dados = document.getElementById("dados");
+    const botao = formulario.querySelector("button");
+    const formatoCodigo = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+    let cliente;
+    try {
+      cliente = window.supabase.createClient(urlSupabase, chavePublica, {
+        auth: { persistSession: false, detectSessionInUrl: false }
+      });
+    } catch {
+      mensagem.textContent = "A consulta está indisponível no momento.";
+      botao.disabled = true;
+    }
+
+    async function verificar() {
+      dados.hidden = true;
+      const valor = codigo.value.trim();
+
+      if (!formatoCodigo.test(valor)) {
+        mensagem.textContent = "Confira o código e tente novamente.";
+        return;
+      }
+
+      botao.disabled = true;
+      mensagem.textContent = "Consultando…";
+
+      try {
+        const { data, error } = await cliente.rpc("ctp_verificar_certificado", {
+          p_codigo: valor
+        });
+        if (error) throw error;
+
+        const certificado = data?.[0];
+        if (!certificado) {
+          mensagem.textContent = "Nenhum certificado verificável encontrado para esse código.";
+          return;
+        }
+
+        document.getElementById("nome").textContent = certificado.nome;
+        document.getElementById("curso").textContent = certificado.curso;
+        document.getElementById("emissao").textContent =
+          new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Fortaleza" })
+            .format(new Date(certificado.emitido_em));
+
+        dados.hidden = false;
+        mensagem.textContent = "Certificado localizado. Compare os dados abaixo com o documento recebido.";
+      } catch {
+        mensagem.textContent = "Não foi possível consultar agora. Tente novamente.";
+      } finally {
+        botao.disabled = false;
+      }
+    }
+
+    formulario.addEventListener("submit", evento => {
+      evento.preventDefault();
+      verificar();
+    });
+
+    const codigoDoLink = new URLSearchParams(location.search).get("codigo");
+    if (codigoDoLink && cliente) {
+      codigo.value = codigoDoLink;
+      verificar();
+    }
+  </script>
+</body>
+</html>
