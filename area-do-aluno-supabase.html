@@ -254,6 +254,16 @@ li { margin-bottom: .75rem; }
   margin: 0;
 }
 
+#certificado.capturando-pdf {
+  border-color: transparent;
+}
+
+#certificado.capturando-pdf::before,
+#certificado.capturando-pdf::after {
+  content: none;
+  display: none;
+}
+
 </style>
 <header><strong>CTP · Área do Aluno</strong></header>
 <main>
@@ -577,12 +587,15 @@ el("pdf").addEventListener("click", evento => {
     await logo.decode();
     let areaLink;
     const margem = 4;
-    const imagem = await window.html2canvas(el("certificado"), {
-      backgroundColor: "#ffffff",
-      scale: 2,
-      windowWidth: 1180,
-      logging: false,
-      onclone(documento) {
+    const quadroOriginal = el("certificado");
+    quadroOriginal.classList.add("capturando-pdf");
+
+      const imagem = await window.html2canvas(quadroOriginal, {
+        backgroundColor: "#ffffff",
+        scale: 2,
+        windowWidth: 1180,
+        logging: false,
+        onclone(documento) {
         const certificado = documento.getElementById("certificado");
         certificado.classList.add("certificado-pdf");
         const titulo = certificado.querySelector("h2");
@@ -633,6 +646,8 @@ certificado.prepend(marcaDagua);
           url: link.href
         };
       }
+        }).finally(() => {
+      quadroOriginal.classList.remove("capturando-pdf");
     });
 
     const pdf = new window.jspdf.jsPDF({
