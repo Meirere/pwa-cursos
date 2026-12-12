@@ -212,6 +212,48 @@ li { margin-bottom: .75rem; }
   z-index: 0;
 }
 
+#certificado.certificado-pdf {
+  padding-inline: 32px;
+}
+
+#certificado.certificado-pdf .titulo-pdf {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 12px 0 16px;
+  font-size: 58px;
+  line-height: 1.1;
+}
+
+#certificado.certificado-pdf .ementa {
+  width: 100%;
+  max-width: none;
+  margin: 20px auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+#certificado.certificado-pdf .ementa h3 {
+  margin-bottom: 10px;
+}
+
+#certificado.certificado-pdf .ementa ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#certificado.certificado-pdf .ementa li {
+  margin: 0;
+}
+
 </style>
 <header><strong>CTP · Área do Aluno</strong></header>
 <main>
@@ -543,6 +585,15 @@ el("pdf").addEventListener("click", evento => {
       onclone(documento) {
         const certificado = documento.getElementById("certificado");
         certificado.classList.add("certificado-pdf");
+        const titulo = certificado.querySelector("h2");
+        const letras = Array.from(titulo.textContent.trim().toUpperCase(), letra => {
+        const elemento = documento.createElement("span");
+        elemento.textContent = letra;
+        return elemento;
+});
+
+titulo.classList.add("titulo-pdf");
+titulo.replaceChildren(...letras);
         const larguraCaptura = 1020;
         const larguraUtil = 297 - 2 * margem;
         const alturaUtil = 210 - 2 * margem;
