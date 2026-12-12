@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cursos-cache-v16';
+const CACHE_NAME = 'cursos-cache-v17';
 
 const urlsToCache = [
   './',
