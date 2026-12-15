@@ -1,1799 +1,310 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Curso Técnico Pericial | CTP</title>
+<title>Perícia em Sistema de Freio | CTP</title>
 
 <link rel="manifest" href="manifest.json">
 
-<meta name="theme-color" content="#071525">
+<meta name="theme-color" content="#0b3d91">
 <meta name="apple-mobile-web-app-capable" content="yes">
 
+
 <style>
-
-/* =========================
-   CONFIGURAÇÕES GERAIS
-========================= */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
 
 body {
   margin: 0;
   min-height: 100vh;
-
-  background: #07111d;
-  color: #f4f7fa;
-
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-
-/* =========================
-   CABEÇALHO FIXO
-========================= */
-
-.topo {
-  position: fixed;
-
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 68px;
-
-  background: rgba(5, 15, 27, 0.96);
-
-  border-bottom: 1px solid rgba(255,255,255,0.10);
-
-  display: flex;
-  align-items: center;
-
-  z-index: 1000;
-
-  backdrop-filter: blur(8px);
-}
-
-.topo-conteudo {
-  width: 100%;
-  max-width: 1250px;
-
-  margin: auto;
-  padding: 0 24px;
-
-  display: flex;
-  align-items: center;
-
-  gap: 28px;
-}
-
-
-/* Marca */
-
-.marca {
-  display: flex;
-  align-items: center;
-
-  gap: 10px;
-
+  background: #111;
   color: white;
-
-  text-decoration: none;
-
-  font-weight: bold;
-  font-size: 1.05rem;
-
-  white-space: nowrap;
-}
-
-.marca img {
-  width: 42px;
-  height: 42px;
-
-  object-fit: contain;
-
-  border-radius: 8px;
-}
-
-
-/* Navegação */
-
-.menu {
+  font-family: Arial, sans-serif;
   display: flex;
-  align-items: center;
-
-  gap: 24px;
-
-  flex: 1;
-}
-
-.menu a {
-  color: #c8d2dc;
-
-  text-decoration: none;
-
-  font-size: 0.94rem;
-
-  transition: 0.2s;
-}
-
-.menu a:hover {
-  color: white;
-}
-
-
-/* Minha Conta */
-
-.minha-conta {
-  display: inline-flex;
-
-  align-items: center;
   justify-content: center;
-
-  gap: 7px;
-
-  padding: 10px 16px;
-
-  border: 1px solid rgba(255,255,255,0.22);
-
-  background: rgba(255,255,255,0.07);
-
-  color: white;
-
-  text-decoration: none;
-
-  font-weight: bold;
-  font-size: 0.90rem;
-
-  border-radius: 9px;
-
-  white-space: nowrap;
-
-  transition: 0.2s;
 }
 
-.minha-conta:hover {
-  background: rgba(255,255,255,0.14);
+.container {
+  width: 100%;
+  max-width: 620px;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-
-/* Menu celular */
-
-.menu-mobile {
-  display: none;
-
-  background: transparent;
-
-  border: 1px solid rgba(255,255,255,0.25);
-
-  color: white;
-
-  border-radius: 8px;
-
-  padding: 8px 10px;
-
-  font-size: 1.3rem;
-
-  cursor: pointer;
+.capa {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+  margin-bottom: 26px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.45);
 }
 
-
-/* =========================
-   HERO / CAPA
-========================= */
-
-.hero {
-
-  min-height: 680px;
-
-  padding:
-    135px
-    24px
-    80px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
   text-align: center;
-
-  background:
-
-    linear-gradient(
-      rgba(4, 13, 24, 0.30),
-      rgba(4, 13, 24, 0.78)
-    ),
-
-    url("fundo-ctp.png");
-
-  background-size: cover;
-
-  background-position: center;
-
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin: 0 0 28px;
 }
 
-.hero-conteudo {
-
-  width: 100%;
-
-  max-width: 1180px;
-
-  margin: auto;
-}
-
-.logo-principal {
-
-  width: 115px;
-  height: 115px;
-
-  object-fit: contain;
-
+.bloco {
+  background: #1c1c1c;
+  border: 1px solid #333;
   border-radius: 16px;
-
-  margin-bottom: 20px;
-
-  filter:
-    drop-shadow(
-      0 6px 14px rgba(0,0,0,0.50)
-    );
-}
-
-.hero h1 {
-
-  margin: 0;
-
-  font-size:
-    clamp(
-      2.2rem,
-      5vw,
-      3.6rem
-    );
-
-  letter-spacing: 0.3px;
-
-  text-shadow:
-    0 3px 12px rgba(0,0,0,0.7);
-}
-
-.hero-subtitulo {
-
-  margin:
-    15px
-    auto
-    48px;
-
-  max-width: 680px;
-
-  color: #d5dde5;
-
-  font-size: 1.15rem;
-
-  line-height: 1.6;
-
-  text-shadow:
-    0 2px 8px rgba(0,0,0,0.8);
-}
-
-
-/* =========================
-   QUATRO ACESSOS
-========================= */
-
-.acessos {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
-  gap: 16px;
-}
-
-.acesso {
-
-  min-height: 125px;
-
-  padding: 22px 15px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 11px;
-
-  color: white;
-
-  text-decoration: none;
-
-  background:
-    rgba(6, 20, 34, 0.72);
-
-  border:
-    1px solid rgba(255,255,255,0.17);
-
-  border-radius: 14px;
-
-  backdrop-filter: blur(8px);
-
-  box-shadow:
-    0 10px 30px rgba(0,0,0,0.25);
-
-  transition:
-    transform 0.2s,
-    background 0.2s,
-    border-color 0.2s;
-}
-
-.acesso:hover {
-
-  transform:
-    translateY(-4px);
-
-  background:
-    rgba(12, 40, 64, 0.88);
-
-  border-color:
-    rgba(255,255,255,0.35);
-}
-
-
-.acesso-titulo {
-
-  font-size: 1rem;
-
-  font-weight: bold;
-}
-
-
-/* =========================
-   SEÇÕES
-========================= */
-
-.secao {
-
-  padding:
-    90px
-    24px;
-
-  scroll-margin-top: 68px;
-}
-
-.secao-conteudo {
-
-  width: 100%;
-
-  max-width: 1100px;
-
-  margin: auto;
-}
-
-.secao h2 {
-
-  margin:
-    0
-    0
-    18px;
-
-  text-align: center;
-
-  font-size: 2rem;
-}
-
-.secao-descricao {
-
-  max-width: 750px;
-
-  margin:
-    0
-    auto;
-
-  text-align: center;
-
-  color: #bfcbd6;
-
-  line-height: 1.7;
-}
-
-
-/* =========================
-   SOBRE
-========================= */
-
-.sobre {
-  background: #091522;
-}
-
-.sobre .secao-descricao {
-  max-width: 850px;
-  margin: 0 auto 20px;
-  line-height: 1.8;
-}
-
-.sobre-subtitulo {
-  margin: 55px 0 28px;
-  text-align: center;
-  font-size: 1.5rem;
-  color: #ffffff;
-}
-
-.sobre-pilares {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.sobre-pilar {
-  padding: 30px 24px;
-  background: rgba(255,255,255,0.045);
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: 14px;
-  text-align: center;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.sobre-pilar:hover {
-  transform: translateY(-4px);
-  background: rgba(255,255,255,0.075);
-}
-
-.sobre-icone {
-  font-size: 2.3rem;
+  padding: 22px;
   margin-bottom: 18px;
 }
 
-.sobre-pilar h4 {
-  margin: 0 0 15px;
-  font-size: 1.1rem;
-  line-height: 1.4;
-  color: #ffffff;
+.bloco h2 {
+  color: #60a5fa;
+  font-size: 1.25rem;
+  margin: 0 0 16px;
 }
 
-.sobre-pilar p {
+.ementa {
   margin: 0;
-  color: #bfcbd6;
-  line-height: 1.7;
-  font-size: 0.95rem;
-}
-
-.sobre-frase {
-  margin: 45px auto 0;
-  max-width: 800px;
-  text-align: center;
-  color: #9fc5df;
-  font-size: 1.15rem;
-  font-weight: bold;
-  line-height: 1.7;
-}
-
-/* Tablets e celulares */
-
-@media (max-width: 900px) {
-  .sobre-pilares {
-    grid-template-columns: 1fr;
-  }
-
-  .sobre-pilar {
-    max-width: 600px;
-    width: 100%;
-    margin: 0 auto;
-  }
-}
-
-@media (max-width: 600px) {
-  .sobre-subtitulo {
-    margin-top: 40px;
-    font-size: 1.3rem;
-  }
-
-  .sobre-pilar {
-    padding: 25px 20px;
-  }
-
-  .sobre-frase {
-    font-size: 1rem;
-  }
-}
-
-/* =========================
-   TREINAMENTOS INSTITUCIONAIS
-========================= */
-
-.treinamentos-institucionais {
-  background: #0c1a28;
-}
-
-.treinamento-card {
-  max-width: 850px;
-  margin: 40px auto 0;
-  padding: 35px;
-
-  background: rgba(255,255,255,0.045);
-  border: 1px solid rgba(255,255,255,0.10);
-  border-radius: 14px;
-}
-
-.treinamento-card h3 {
-  margin: 0 0 20px;
-  color: #ffffff;
-  font-size: 1.4rem;
-  line-height: 1.4;
-}
-
-.treinamento-card p {
-  color: #d2dae2;
-  line-height: 1.7;
-}
-
-.treinamento-card ul {
   padding-left: 22px;
-  margin: 20px 0;
-  color: #d2dae2;
-  line-height: 1.9;
+  color: #ddd;
+  line-height: 1.7;
 }
 
-.botao-proposta {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 14px 24px;
+.info {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #ddd;
+}
 
-  background: #315d7d;
-  color: #ffffff;
+.instrutor p {
+  text-align: justify;
+}
 
+.perfil-instrutor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.foto-instrutor {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.valor {
+  font-family: system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #ddd;
+  text-align: justify;
+}
+
+.valor a {
+  color: #60a5fa;
+}
+
+.pix {
+  font-weight: bold;
+  color: white;
+}
+
+.botao {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: bold;
   text-decoration: none;
-  font-weight: bold;
-  text-align: center;
-
-  border-radius: 9px;
-  transition: background 0.2s;
-}
-
-.botao-proposta:hover {
-  background: #3c7096;
-}
-
-@media (max-width: 600px) {
-  .treinamento-card {
-    padding: 22px;
-  }
-
-  .treinamento-card h3 {
-    font-size: 1.2rem;
-  }
-
-  .botao-proposta {
-    display: block;
-    width: 100%;
-  }
-}
-
-
-/* =========================
-   DEPOIMENTOS
-========================= */
-
-.depoimentos {
-
-  background: #0c1a28;
-}
-
-.lista-depoimentos {
-
-  margin-top: 40px;
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  gap: 20px;
-}
-
-.depoimento {
-
-  padding: 25px;
-
-  background:
-    rgba(255,255,255,0.045);
-
-  border:
-    1px solid rgba(255,255,255,0.10);
-
-  border-radius: 14px;
-}
-
-.depoimento p {
-
-  margin:
-    0
-    0
-    20px;
-
-  color: #d2dae2;
-
-  line-height: 1.65;
-
-  font-style: italic;
-}
-
-.depoimento strong {
-
-  color: white;
-}
-
-.depoimento span {
-
-  display: block;
-
-  margin-top: 5px;
-
-  color: #8798a8;
-
-  font-size: 0.85rem;
-}
-
-
-/* =========================
-   NOVO DEPOIMENTO
-========================= */
-
-.enviar-depoimento {
-
-  background: #091522;
-}
-
-.formulario {
-
-  width: 100%;
-
-  max-width: 700px;
-
-  margin:
-    38px
-    auto
-    0;
-
-  text-align: left;
-}
-
-.formulario label {
-
-  display: block;
-
-  margin:
-    0
-    0
-    7px;
-
-  font-size: 0.9rem;
-
-  color: #d7dee5;
-}
-
-.formulario input,
-.formulario select,
-.formulario textarea {
-
-  width: 100%;
-
-  margin-bottom: 20px;
-
-  padding: 14px;
-
-  color: white;
-
-  background: #0e2031;
-
-  border:
-    1px solid #304355;
-
-  border-radius: 9px;
-
-  font-family: inherit;
-
-  font-size: 1rem;
-
-  outline: none;
-}
-
-.formulario input:focus,
-.formulario select:focus,
-.formulario textarea:focus {
-
-  border-color: #6e91ad;
-}
-
-.formulario textarea {
-
-  min-height: 130px;
-
-  resize: vertical;
-}
-
-.enviar {
-
-  width: 100%;
-
-  padding: 14px;
-
-  border: 0;
-
-  border-radius: 9px;
-
-  background: #315d7d;
-
-  color: white;
-
-  font-size: 1rem;
-
-  font-weight: bold;
-
+  box-sizing: border-box;
   cursor: pointer;
-
-  transition: 0.2s;
+}
+.whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c4a);
 }
 
-.enviar:hover {
-
-  background: #3c7096;
-}
-
-.aviso {
-
-  margin-top: 12px;
-
+.voltar {
+  display: block;
   text-align: center;
-
-  color: #8798a8;
-
-  font-size: 0.82rem;
+  margin: 30px 0 10px;
+  color: #bbb;
+  text-decoration: none;
 }
-
-
-/* =========================
-   ÁREA DO ALUNO
-========================= */
-
-.area-do-aluno {
-  background: #091522;
-}
-
-.area-do-aluno .treinamento-card {
-  max-width: 750px;
-}
-
-.area-do-aluno .treinamento-card h3 {
-  text-align: center;
-}
-
-/* =========================
-   CONTATO
-========================= */
-
-.contato {
-
-  background: #0c1a28;
-
-  text-align: center;
-}
-
-
-/* =========================
-   RODAPÉ
-========================= */
 
 footer {
-
-  padding:
-    30px
-    20px;
-
+  margin-top: 35px;
   text-align: center;
-
-  color: #758493;
-
-  background: #050d16;
-
-  border-top:
-    1px solid rgba(255,255,255,0.07);
-
-  font-size: 0.8rem;
-}
-
-
-/* =========================
-   TABLETS
-========================= */
-
-@media (max-width: 900px) {
-
-  .menu {
-
-    position: absolute;
-
-    top: 68px;
-    left: 0;
-
-    width: 100%;
-
-    padding: 20px 24px;
-
-    flex-direction: column;
-
-    align-items: flex-start;
-
-    gap: 20px;
-
-    background: #07111d;
-
-    border-bottom:
-      1px solid rgba(255,255,255,0.10);
-
-    display: none;
-  }
-
-  .menu.ativo {
-    display: flex;
-  }
-
-  .menu-mobile {
-    display: block;
-  }
-
-  .marca {
-    flex: 1;
-  }
-
-  .acessos {
-
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
-  .lista-depoimentos {
-
-    grid-template-columns: 1fr;
-  }
-
-}
-
-
-/* =========================
-   CELULARES
-========================= */
-
-@media (max-width: 600px) {
-
-  .topo-conteudo {
-
-    padding:
-      0
-      14px;
-
-    gap: 10px;
-  }
-
-  .marca span {
-
-    display: none;
-  }
-
-  .marca img {
-
-    width: 40px;
-    height: 40px;
-  }
-
-  .minha-conta {
-
-    padding:
-      9px
-      11px;
-
-    font-size: 0.84rem;
-  }
-
-  .hero {
-
-    min-height: 650px;
-
-    padding:
-      115px
-      16px
-      60px;
-
-    background-position: center;
-  }
-
-  .logo-principal {
-
-    width: 95px;
-    height: 95px;
-  }
-
-  .hero-subtitulo {
-
-    margin-bottom: 35px;
-
-    font-size: 1rem;
-  }
-
-  .acessos {
-
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
-    gap: 11px;
-  }
-
-  .acesso {
-
-    min-height: 115px;
-
-    padding:
-      18px
-      8px;
-  }
-
-  .acesso-titulo {
-
-    font-size: 0.9rem;
-  }
-
-  .secao {
-
-    padding:
-      65px
-      18px;
-  }
-
-}
-
-
-/* Celulares muito pequenos */
-
-@media (max-width: 380px) {
-
-  .minha-conta .texto-conta {
-
-    display: none;
-  }
-
-  .acessos {
-
-    grid-template-columns: 1fr;
-  }
-
-}
-
-.video-formularios {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  margin: 28px auto 0;
-  border-radius: 14px;
-}
-
-@media (min-width: 768px) {
-  .video-formularios {
-    max-width: 280px;
-  }
+  color: #888;
+  font-size: 12px;
 }
 
 </style>
-
 </head>
-
 
 <body>
 
-
-<!-- ========================
-     CABEÇALHO
-======================== -->
-
-<header class="topo">
-
-  <div class="topo-conteudo">
-
-    <a
-      class="marca"
-      href="https://www.cursotecnicopericial.com.br/"
-    >
-
-      <img
-        src="icon.png"
-        alt="CTP"
-      >
-
-      <span>
-        Curso Técnico Pericial
-      </span>
-
-    </a>
-
-
-    <nav
-      class="menu"
-      id="menu"
-    >
-
-      <a
-        href="https://meirere.github.io/pwa-hub/"
-      >
-        Soluções CTP
-      </a>
-
-      <a href="#treinamentos-institucionais">
-        Treinamentos Institucionais
-      </a>
-
-      <a href="#sobre">
-        Sobre
-      </a>
-      
-      <a href="#depoimentos">
-        Depoimentos
-      </a>
-
-      <a href="#contato">
-        Contato
-      </a>
-
-    </nav>
-
-
-    <a
-      class="minha-conta"
-      href="#area-do-aluno"
-    >
-      <span>👤</span>
-
-      <span class="texto-conta">
-        Área do Aluno
-      </span>
-    </a>
-
-
-    <button
-      class="menu-mobile"
-      id="botaoMenu"
-      aria-label="Abrir menu"
-    >
-      ☰
-    </button>
-
-  </div>
-
-</header>
-
-
-<!-- ========================
-     CAPA
-======================== -->
-
-<section
-  class="hero"
-  id="inicio"
->
-
-  <div class="hero-conteudo">
-
-    <img
-      src="icon.png"
-      class="logo-principal"
-      alt="CTP"
-    >
-
-    <h1>
-      Curso Técnico Pericial
-    </h1>
-
-    <div class="hero-subtitulo">
-      Capacitação, ferramentas e soluções
-      aplicadas à Perícia Criminal.
-    </div>
-
-
-    <!-- QUATRO ACESSOS -->
-
-    <div class="acessos">
-
-
-      <a
-        class="acesso"
-        href="https://meirere.github.io/pwa-hub/"
-      >
-
- 
-        <span class="acesso-titulo">
-          Formulários de Local
-        </span>
-
-      </a>
-
-
-      <a
-        class="acesso"
-        href="https://meirere.github.io/pwa_curso_sinistro/"
-      >
-
- 
-
-        <span class="acesso-titulo">
-          Cursos Online
-        </span>
-
-      </a>
-
-
-      <a
-        class="acesso"
-        href="https://meirere.github.io/pwa-freios/"
-      >
-
-  
-
-        <span class="acesso-titulo">
-          Minicursos
-        </span>
-
-      </a>
-
-
-      <a
-        class="acesso"
-        href="https://meirere.github.io/pwa-frenagem/"
-      >
-
-    
-
-        <span class="acesso-titulo">
-          Software de Cálculo
-        </span>
-
-      </a>
-
-      
-    </div>
-
-        <video
-      class="video-formularios"
-      aria-label="Apresentação dos Formulários de Local do CTP"
-      controls
-      playsinline
-      preload="metadata"
-    >
-      <source src="formularios-ctp.mp4" type="video/mp4">
-      Seu navegador não consegue reproduzir este vídeo.
-    </video>
-
-  </div>
-
-</section>
-
-
-<!-- ========================
-     SOBRE
-======================== -->
-
-<section class="secao sobre" id="sobre">
-
-  <div class="secao-conteudo">
-
-    <h2>Sobre o CTP</h2>
-
-    <p class="secao-descricao">
-      O <strong>CTP – Curso Técnico Pericial</strong>
-      é uma iniciativa dedicada à capacitação
-      técnico-científica e ao desenvolvimento
-      de ferramentas e soluções voltadas à
-      atividade pericial, com ênfase na
-      aplicação prática do conhecimento.
-    </p>
-
-    <p class="secao-descricao">
-      Idealizado por um Perito Criminal Oficial
-      e professor de Física, o CTP nasceu
-      da integração entre a experiência
-      profissional na perícia criminal,
-      o conhecimento científico e a
-      vocação para o ensino.
-    </p>
-
-    <p class="secao-descricao">
-      Nossa proposta é contribuir para o
-      aperfeiçoamento dos profissionais da
-      perícia criminal por meio de cursos,
-      treinamentos especializados,
-      recursos tecnológicos e ferramentas
-      de apoio às atividades periciais.
-    </p>
-
-    <h3 class="sobre-subtitulo">
-      Nossos pilares de atuação
-    </h3>
-
-    <div class="sobre-pilares">
-
-      <div class="sobre-pilar">
-        <div class="sobre-icone">🎓</div>
-        <h4>Capacitação Técnico-Científica</h4>
-        <p>
-          Cursos e treinamentos fundamentados
-          em conhecimentos científicos
-          e aplicações práticas.
-        </p>
-      </div>
-
-      <div class="sobre-pilar">
-        <div class="sobre-icone">💻</div>
-        <h4>Tecnologia Aplicada à Perícia</h4>
-        <p>
-          Desenvolvimento de formulários
-          digitais, softwares e ferramentas
-          de apoio ao trabalho pericial.
-        </p>
-      </div>
-
-      <div class="sobre-pilar">
-        <div class="sobre-icone">📚</div>
-        <h4>Valorização do Conhecimento</h4>
-        <p>
-          Compartilhamento de experiências
-          e metodologias que contribuam
-          para o aprimoramento da
-          atividade pericial.
-        </p>
-      </div>
-
-    </div>
-
-    <p class="sobre-frase">
-      Conhecimento científico, experiência
-      prática e tecnologia a serviço
-      da Perícia Criminal.
-    </p>
-
-  </div>
-
-</section>
-
-<!-- ========================
-     TREINAMENTOS INSTITUCIONAIS
-======================== -->
-
-<section
-  class="secao treinamentos-institucionais"
-  id="treinamentos-institucionais"
->
-
-  <div class="secao-conteudo">
-
-    <h2>Treinamentos Institucionais</h2>
-
-    <p class="secao-descricao">
-      Capacitação técnico-científica para instituições
-      e profissionais da perícia criminal oficial.
-    </p>
-
-    <div class="treinamento-card">
-
-      <h3>
-        Perícia em Sistemas Pneumáticos e Mecânicos
-        de Freio de Ônibus, Caminhões e Carretas
-      </h3>
-
-      <p>
-        Capacitação especializada em inspeção e análise
-        pericial de sistemas de frenagem de veículos
-        pesados, integrando conhecimentos teóricos
-        e atividades práticas.
-      </p>
-
-      <p>
-        <strong>Carga horária:</strong> 16 horas.
-      </p>
-
-      <ul>
-        <li>4 horas de teoria on-line;</li>
-        <li>8 horas de atividades práticas presenciais;</li>
-        <li>4 horas de mentoria prática presencial.</li>
-      </ul>
-
-      <p>
-        <strong>Modalidade:</strong>
-        treinamento institucional para turmas fechadas.
-      </p>
-
-      <a
-        class="botao-proposta"
-        href="https://wa.me/5581995478290?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20uma%20proposta%20comercial%20para%20o%20treinamento%20institucional%20do%20CTP%20em%20sistemas%20de%20freio%20de%20ve%C3%ADculos%20pesados."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Solicitar proposta pelo WhatsApp
-      </a>
-
-    </div>
-    
-
-  </div>
-
-</section>
-
-<!-- ========================
-     DEPOIMENTOS
-======================== -->
-
-<section
-  class="secao depoimentos"
-  id="depoimentos"
->
-
-  <div class="secao-conteudo">
-
-    <h2>
-      O que dizem nossos alunos
-    </h2>
-
-    <p class="secao-descricao">
-
-      Experiências compartilhadas por
-      participantes dos cursos do CTP.
-
-    </p>
-
-
-<div class="lista-depoimentos" id="listaDepoimentos">
-
-  <div class="depoimento">
-    <p>Carregando depoimentos...</p>
-  </div>
+<div class="container">
+
+<img src="aulas_gravadas_ pericia_em_freios.png"
+     alt="Curso de Perícia em Sistema de Freio de Veículos Pesados"
+     class="capa">
+
+<h1>
+Perícia em Sistema de Freio de Ônibus, Caminhões e Carretas
+</h1>
+
+<div class="bloco">
+
+<h2>Ementa</h2>
+
+<ul class="ementa">
+  <li>Sistema pneumático</li>
+  <li>Sistema mecânico</li>
+  <li>Falhas mais comuns</li>
+  <li>Verificação de falha na câmara de freio (cuíca de freio)</li>
+  <li>Exame de lonas, sapatas e tambor</li>
+  <li>Verificação do came em S</li>
+  <li>Verificação de câmara de freio isolada</li>
+  <li>Exame dos reservatórios de ar (balões)</li>
+  <li>Exame dos indicadores de pressão do sistema de freio</li>
+</ul>
 
 </div>
 
-  </div>
+<div class="bloco">
+  <h2>Sobre o instrutor</h2>
 
-</section>
+  <div class="info instrutor">
+    <div class="perfil-instrutor">
+      <img src="foto_instrutor.jpeg"
+           alt="Meirere Lúcio Pereira"
+           class="foto-instrutor">
 
-
-<!-- ========================
-     NOVO DEPOIMENTO
-======================== -->
-
-<section
-  class="secao enviar-depoimento"
->
-
-  <div class="secao-conteudo">
-
-    <h2>
-      Compartilhe sua experiência
-    </h2>
-
-    <p class="secao-descricao">
-
-      Se você já participou de um curso
-      do CTP, deixe seu depoimento.
-
-    </p>
-
-
-    <form
-      class="formulario"
-      id="formDepoimento"
-    >
-
-      <label for="nome">
-        Nome
-      </label>
-
-      <input
-        type="text"
-        id="nome"
-        name="nome"
-        required
-      >
-
-
-      <label for="curso">
-        Curso realizado
-      </label>
-
-      <select
-        id="curso"
-        name="curso"
-        required
-      >
-
-        <option value="">
-          Selecione
-        </option>
-
-        <option>
-          Perícia em Local de Sinistro de Trânsito
-        </option>
-
-        <option>
-          Perícia em Sistema de Freio de Ônibus, Caminhões e Carretas
-        </option>
-
-      </select>
-
-
-      <label for="mensagem">
-        Depoimento
-      </label>
-
-      <textarea
-        id="mensagem"
-        name="mensagem"
-        required
-      ></textarea>
-
-
-      <button
-        type="submit"
-        class="enviar"
-      >
-        Enviar depoimento
-      </button>
-
-
-      <div class="aviso">
-
-        Os depoimentos são publicados
-        após análise.
-
+      <div>
+        <strong>Meirere Lúcio Pereira</strong><br>
+        Perito criminal e professor de Física
       </div>
-
-    </form>
-
-  </div>
-
-</section>
-
-<!-- ========================
-     ÁREA DO ALUNO
-======================== -->
-
-<section
-  class="secao area-do-aluno"
-  id="area-do-aluno"
->
-
-  <div class="secao-conteudo">
-
-    <h2>Área do Aluno</h2>
-
-    <p class="secao-descricao">
-      Já adquiriu um curso do CTP?
-      Confira abaixo como acessar suas aulas.
-    </p>
-
-    <div class="treinamento-card">
-
-      <h3>Como acessar suas aulas</h3>
-
-      <p>
-        Após a confirmação do pagamento, o acesso
-        às aulas gravadas é disponibilizado
-        individualmente pelo Google Drive.
-      </p>
-
-      <p>
-        Para assistir às aulas, utilize a conta
-        Google cujo endereço de e-mail foi
-        informado no momento da inscrição
-        e autorizado pelo CTP.
-      </p>
-
-      <p>
-        Caso tenha perdido o link das aulas
-        ou esteja enfrentando dificuldades
-        de acesso, entre em contato conosco.
-      </p>
-
-      <a
-        class="botao-proposta"
-        href="https://wa.me/5581995478290?text=Ol%C3%A1%21%20Sou%20aluno%20do%20CTP%20e%20preciso%20de%20ajuda%20para%20acessar%20minhas%20aulas."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Solicitar suporte pelo WhatsApp
-      </a>
-
-    </div>
-        <div class="treinamento-card">
-      <h3>Prova e certificado</h3>
-      <p>Entre com o e-mail e a senha da sua inscrição.</p>
-      <a class="botao-proposta" href="./area-do-aluno-supabase.html">
-        Acessar a prova do curso de freios
-      </a>
     </div>
 
-  </div>
-
-</section>
-
-<!-- ========================
-     CONTATO
-======================== -->
-
-<section
-  class="secao contato"
-  id="contato"
->
-
-  <div class="secao-conteudo">
-
-    <h2>
-      Contato
-    </h2>
-
-    <p class="secao-descricao">
-      Entre em contato para informações sobre cursos, treinamentos institucionais e soluções do CTP – Curso Técnico Pericial.
+    <p>
+      Licenciado em Física pela Universidade Federal Rural de Pernambuco (UFRPE)
+      e mestre em Ensino de Física pela Universidade Federal de Pernambuco (UFPE).
+      Atua na Polícia Científica de Pernambuco, com experiência em perícias de
+      sinistros de trânsito e no exame de sistemas de freio de veículos pesados.
     </p>
 
-  <a
-    class="botao-proposta"
-    href="https://wa.me/5581995478290?text=Ol%C3%A1%21%20Gostaria%20de%20obter%20informa%C3%A7%C3%B5es%20sobre%20os%20cursos%20e%20servi%C3%A7os%20do%20CTP%20%E2%80%93%20Curso%20T%C3%A9cnico%20Pericial."
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Fale conosco pelo WhatsApp
-  </a>
+    <p>
+      Nas aulas gravadas, apresenta o funcionamento dos sistemas de freio e os
+      principais componentes examinados na perícia de ônibus, caminhões e carretas.
+    </p>
+  </div>
+</div>
+
+<div class="bloco">
+
+<h2>Investimento</h2>
+
+<div class="valor">
 
   <p>
-    (81) 99547-8290
+    O minicurso possui investimento de apenas
+    <strong>R$ 200,00</strong>, com conteúdo
+    exclusivamente on-line, voltado à apresentação
+    dos fundamentos técnicos dos sistemas de freio
+    de veículos pesados.
   </p>
 
-  <a
-  class="botao-proposta"
-  href="mailto:secretaria@cursotecnicopericial.com?subject=Contato%20-%20CTP"
->
-  Envie um e-mail
+  <p>
+    <strong>
+      Deseja uma capacitação mais abrangente
+      para sua instituição?
+    </strong>
+  </p>
+
+  <p>
+    O CTP também oferece
+    <strong>Treinamentos Institucionais</strong>,
+    que combinam aulas teóricas on-line,
+    atividades práticas presenciais e mentoria
+    técnica, proporcionando aos participantes
+    a oportunidade de examinar componentes
+    e sistemas de frenagem diretamente nos veículos.
+  </p>
+
+  <p>
+    <a
+      href="https://www.cursotecnicopericial.com.br/#treinamentos-institucionais"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Clique aqui para conhecer nossos
+      Treinamentos Institucionais.
+    </a>
+  </p>
+
+</div>
+</div>
+
+<div class="bloco">
+
+<h2>Forma de pagamento</h2>
+
+<div class="info">
+Pagamento via PIX.
+<br><br>
+Chave PIX (CPF):
+<br>
+<span class="pix">074.419.214-57</span>
+</div>
+
+<button class="botao" onclick="copiarPix()">
+Copiar chave PIX
+</button>
+<a class="botao whatsapp"
+   href="https://wa.me/5581998858573?text=Ol%C3%A1%21%20Estou%20enviando%20o%20comprovante%20de%20pagamento%20do%20curso%20Per%C3%ADcia%20em%20Sistema%20de%20Freio%20de%20%C3%94nibus%2C%20Caminh%C3%B5es%20e%20Carretas."
+   target="_blank"
+   rel="noopener">
+Enviar comprovante pelo WhatsApp
 </a>
 
-<p>
-  secretaria@cursotecnicopericial.com
-</p>
+</div>
 
-  </div>
-
-</section>
-
-
-<!-- ========================
-     RODAPÉ
-======================== -->
+<a class="voltar" href="https://meirere.github.io/pwa-cursos/">
+← Voltar para Cursos
+</a>
 
 <footer>
-
-  Curso Técnico Pericial — CTP
-  <br><br>
-
-  © 2026 CTP
-
+© 2026 CTP
 </footer>
 
+</div>
 
 <script>
 
-/* Service Worker */
+function copiarPix() {
+  const chave = '074.419.214-57';
+
+  navigator.clipboard.writeText(chave)
+    .then(() => {
+      alert('Chave PIX copiada!');
+    })
+    .catch(() => {
+      alert('Chave PIX: ' + chave);
+    });
+}
 
 if ('serviceWorker' in navigator) {
-
   navigator.serviceWorker.register('sw.js');
-
 }
 
-
-/* Menu celular */
-
-const botaoMenu =
-  document.getElementById('botaoMenu');
-
-const menu =
-  document.getElementById('menu');
-
-
-botaoMenu.addEventListener(
-  'click',
-  () => {
-
-    menu.classList.toggle('ativo');
-
-  }
-);
-
-
-/* Fecha menu após clicar */
-
-document
-  .querySelectorAll('.menu a')
-  .forEach(link => {
-
-    link.addEventListener(
-      'click',
-      () => {
-
-        menu.classList.remove('ativo');
-
-      }
-    );
-
-  });
-/* =========================
-   DEPOIMENTOS - SUPABASE
-========================= */
-
-const SUPABASE_URL =
-  'https://zkbgjschdjnmbczlxqcw.supabase.co';
-
-const SUPABASE_KEY =
-  'sb_publishable_V3FoZmY217uhwXXEuMQ0-g_ghTi8Kh2';
-
-async function carregarDepoimentos() {
-
-  const lista =
-    document.getElementById('listaDepoimentos');
-
-  try {
-
-    const resposta = await fetch(
-      `${SUPABASE_URL}/rest/v1/depoimentos?select=nome,curso,depoimento&aprovado=eq.true&order=created_at.desc`,
-      {
-        headers: {
-          'apikey': SUPABASE_KEY
-        }
-      }
-    );
-
-    if (!resposta.ok) {
-      throw new Error('Erro ao consultar depoimentos');
-    }
-
-    const depoimentos = await resposta.json();
-
-    lista.innerHTML = '';
-
-    if (depoimentos.length === 0) {
-
-      lista.innerHTML = `
-        <div class="depoimento">
-          <p>Nenhum depoimento publicado ainda.</p>
-        </div>
-      `;
-
-      return;
-    }
-
-    depoimentos.forEach(item => {
-
-      const card = document.createElement('div');
-      card.className = 'depoimento';
-
-      const texto = document.createElement('p');
-      texto.textContent = `“${item.depoimento}”`;
-
-      const nome = document.createElement('strong');
-      nome.textContent = item.nome;
-
-      const curso = document.createElement('span');
-      curso.textContent = item.curso;
-
-      card.appendChild(texto);
-      card.appendChild(nome);
-      card.appendChild(curso);
-
-      lista.appendChild(card);
-
-    });
-
-  } catch (erro) {
-
-    console.error(erro);
-
-    lista.innerHTML = `
-      <div class="depoimento">
-        <p>Não foi possível carregar os depoimentos.</p>
-      </div>
-    `;
-
-  }
-}
-
-carregarDepoimentos();
-
-
-/* =========================
-   ENVIO DE DEPOIMENTOS
-========================= */
-
-document
-  .getElementById('formDepoimento')
-  .addEventListener(
-    'submit',
-    async function(event) {
-
-      event.preventDefault();
-
-      const nome =
-        document.getElementById('nome').value.trim();
-
-      const curso =
-        document.getElementById('curso').value;
-
-      const depoimento =
-        document.getElementById('mensagem').value.trim();
-
-      try {
-
-        const resposta = await fetch(
-          `${SUPABASE_URL}/rest/v1/depoimentos`,
-          {
-            method: 'POST',
-
-            headers: {
-              'apikey': SUPABASE_KEY,
-              'Content-Type': 'application/json',
-              'Prefer': 'return=minimal'
-            },
-
-            body: JSON.stringify({
-              nome: nome,
-              curso: curso,
-              depoimento: depoimento,
-              aprovado: false
-            })
-          }
-        );
-
-        if (!resposta.ok) {
-          throw new Error(
-            'Erro ao enviar depoimento'
-          );
-        }
-
-        alert(
-          'Depoimento enviado com sucesso! Ele será publicado após análise.'
-        );
-
-        document
-          .getElementById('formDepoimento')
-          .reset();
-
-      } catch (erro) {
-
-        console.error(erro);
-
-        alert(
-          'Não foi possível enviar o depoimento. Tente novamente.'
-        );
-
-      }
-
-    }
-  );
 
 </script>
-
 
 </body>
 </html>
